@@ -2,6 +2,7 @@ package com.takeaway.service;
 
 import com.takeaway.entity.User;
 import com.takeaway.repository.UserRepository;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -19,5 +20,9 @@ public class UserService {
 
     public User findByUsername(String username) {
         return userRepository.findByUsername(username).orElse(null);
+    }
+
+    public List<User> findByRole(String role) {
+        return userRepository.findByRole(role);
     }
 }

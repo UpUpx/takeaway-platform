@@ -22,4 +22,5 @@ public class Product {
 
     private Integer stock;
     private String imageUrl;
+    private Long merchantId;
 }

@@ -14,7 +14,8 @@ public class ProductController {
     private final ProductService productService;
 
     @GetMapping
-    public ResponseEntity<List<Product>> getAll() {
+    public ResponseEntity<List<Product>> getAll(@RequestParam(required = false) Long merchantId) {
+        if (merchantId != null) return ResponseEntity.ok(productService.findByMerchantId(merchantId));
         return ResponseEntity.ok(productService.findAll());
     }
 

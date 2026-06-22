@@ -22,4 +22,14 @@ public class OrderController {
     public ResponseEntity<List<Order>> getUserOrders(@PathVariable Long userId) {
         return ResponseEntity.ok(orderService.getUserOrders(userId));
     }
+
+    @PostMapping("/{id}/pay")
+    public ResponseEntity<Order> payOrder(@PathVariable Long id) {
+        return ResponseEntity.ok(orderService.payOrder(id));
+    }
+
+    @PostMapping("/{id}/complete")
+    public ResponseEntity<Order> completeOrder(@PathVariable Long id) {
+        return ResponseEntity.ok(orderService.completeOrder(id));
+    }
 }

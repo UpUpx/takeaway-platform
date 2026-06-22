@@ -17,7 +17,18 @@ public class CartService {
     }
 
     public CartItem addToCart(CartItem cartItem) {
-        return cartItemRepository.save(cartItem);
+        return cartItemRepository.findByUserIdAndProductId(cartItem.getUserId(), cartItem.getProductId())
+                .map(existing -> {
+                    existing.setQuantity(existing.getQuantity() + cartItem.getQuantity());
+                    return cartItemRepository.save(existing);
+                })
+                .orElseGet(() -> cartItemRepository.save(cartItem));
+    }
+
+    public CartItem updateQuantity(Long itemId, int quantity) {
+        CartItem item = cartItemRepository.findById(itemId).orElseThrow();
+        item.setQuantity(quantity);
+        return cartItemRepository.save(item);
     }
 
     @Transactional

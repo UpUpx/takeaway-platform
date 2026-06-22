@@ -24,4 +24,5 @@ public class Order {
 
     private String address;
     private LocalDateTime createTime;
+    private Long merchantId;
 }

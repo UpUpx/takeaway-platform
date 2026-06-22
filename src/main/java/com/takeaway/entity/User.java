@@ -19,4 +19,7 @@ public class User {
 
     private String phone;
     private String address;
+
+    @Column(nullable = false)
+    private String role = "USER";
 }

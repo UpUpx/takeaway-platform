@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -29,12 +30,18 @@ public class AuthController {
     public ResponseEntity<?> login(@RequestBody LoginRequest request) {
         User user = userService.findByUsername(request.getUsername());
         if (user != null && passwordEncoder.matches(request.getPassword(), user.getPassword())) {
-            String token = jwtUtil.generateToken(user.getUsername());
+            String token = jwtUtil.generateToken(user.getUsername(), user.getRole());
             Map<String, Object> response = new HashMap<>();
             response.put("token", token);
+            response.put("role", user.getRole());
             response.put("user", user);
             return ResponseEntity.ok(response);
         }
         return ResponseEntity.badRequest().body("Invalid credentials");
+    }
+
+    @GetMapping("/merchants")
+    public ResponseEntity<List<User>> getMerchants() {
+        return ResponseEntity.ok(userService.findByRole("MERCHANT"));
     }
 }

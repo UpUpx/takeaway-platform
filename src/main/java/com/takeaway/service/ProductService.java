@@ -15,6 +15,10 @@ public class ProductService {
         return productRepository.findAll();
     }
 
+    public List<Product> findByMerchantId(Long merchantId) {
+        return productRepository.findByMerchantId(merchantId);
+    }
+
     public Product save(Product product) {
         return productRepository.save(product);
     }
